@@ -1,0 +1,26 @@
+/*
+* +-------------------------------------+
+* File   : [main.h]
+* Author : Shim KyuHyun
+* Date   : 2026/12/04
+*
+*
+* GM22 éOçZçáìØ project
+* AT12C241_19_íæùÑå´
+*
+* +-------------------------------------+
+*/
+#pragma once
+
+enum class SCENE
+{
+	NONE,
+	TITLE,
+	GAME,
+	RESULT,
+	DEBUG,
+	EDIT,
+};
+
+void SetScene(SCENE nextScene);
+SCENE GetScene(void);

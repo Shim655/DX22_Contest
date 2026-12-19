@@ -15,12 +15,17 @@ using namespace DirectX;
 #include "shader.h"
 #include "Camera.h"
 
+struct ColorBuffer
+{
+	XMFLOAT4 color;
+};
 
 static ID3D11VertexShader* g_pVertexShader = nullptr;
 static ID3D11InputLayout* g_pInputLayout = nullptr;
 static ID3D11Buffer* g_pVSConstantBuffer = nullptr;
 static ID3D11Buffer* g_pPSConstantBuffer = nullptr;
 static ID3D11Buffer* g_pPointLightBuffer = nullptr;
+static ID3D11Buffer* g_pColorBuffer = nullptr;
 static ID3D11PixelShader* g_pPixelShader = nullptr;
 static ID3D11SamplerState* g_SamplerState = nullptr;////////////////////////////////////////////////
 
@@ -138,6 +143,10 @@ bool Shader_Initialize(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	buffer_desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER; // バインドフラグ
 	g_pDevice->CreateBuffer(&buffer_desc, nullptr, &g_pPointLightBuffer);
 
+	buffer_desc.ByteWidth = sizeof(ColorBuffer); // バッファのサイズ
+	buffer_desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER; // バインドフラグ
+	DirectXGetDevice()->CreateBuffer(&buffer_desc, nullptr, &g_pColorBuffer);
+
 	// サンプラーステート設定
 	D3D11_SAMPLER_DESC samplerDesc = {};
 	samplerDesc.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_MIP_LINEAR;
@@ -165,6 +174,7 @@ void Shader_Finalize()
 	SAFE_RELEASE(g_pVSConstantBuffer);
 	SAFE_RELEASE(g_pPSConstantBuffer);
 	SAFE_RELEASE(g_pPointLightBuffer);
+	SAFE_RELEASE(g_pColorBuffer);
 	SAFE_RELEASE(g_pInputLayout);
 	SAFE_RELEASE(g_pVertexShader);
 }
@@ -234,6 +244,12 @@ void Shader_SetPointLights(const PointLights_ConstantBuffer& pointLight)
 	g_pContext->UpdateSubresource(g_pPointLightBuffer, 0, nullptr, &pointLight, 0, 0);
 }
 
+void Shader_SetColor(DirectX::XMFLOAT4 color)
+{
+	ColorBuffer colorBuffer{ color };
+	g_pContext->UpdateSubresource(g_pColorBuffer, 0, nullptr, &colorBuffer, 0, 0);
+}
+
 void Shader_Begin()
 {
 	// 頂点シェーダーとピクセルシェーダーを描画パイプラインに設定
@@ -247,6 +263,7 @@ void Shader_Begin()
 	g_pContext->VSSetConstantBuffers(0, 1, &g_pVSConstantBuffer);
 	g_pContext->PSSetConstantBuffers(0, 1, &g_pPSConstantBuffer);
 	g_pContext->PSSetConstantBuffers(1, 1, &g_pPointLightBuffer);
+	g_pContext->PSSetConstantBuffers(2, 1, &g_pColorBuffer);
 }
 
 void ResetShader(void)

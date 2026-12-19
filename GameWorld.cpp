@@ -84,7 +84,7 @@ void GameWorld::CreateObject(TAG tag, DirectX::XMFLOAT3 position, DirectX::XMFLO
 	return;
 }
 
-GameObject* GameWorld::RayCasting(DirectX::XMFLOAT3 startPosition, DirectX::XMFLOAT3 direction)
+GameObject* GameWorld::RayCasting(DirectX::XMFLOAT3 startPosition, DirectX::XMFLOAT3 direction, DirectX::XMFLOAT3& hitNormal)
 {
 	constexpr float MAX = 10000.0f;
 	GameObject* objectFound = nullptr;
@@ -164,12 +164,46 @@ GameObject* GameWorld::RayCasting(DirectX::XMFLOAT3 startPosition, DirectX::XMFL
 		exitTime = std::min(exitTime, maxZ);
 
 
-		if (enterTime <= exitTime && enterTime>=0.0f)
+		if (enterTime <= exitTime && enterTime >= 0.0f)
 		{
 			if (enterTime <= distance)
 			{
 				distance = enterTime;
 				objectFound = object.get();
+
+				if (enterTime == minX)
+				{
+					if (direction.x > 0)
+					{
+						hitNormal = { -1.0f,0.0f,0.0f };
+					}
+					else
+					{
+						hitNormal = { 1.0f,0.0f,0.0f };
+					}
+				}
+				else if (enterTime == minY)
+				{
+					if (direction.y > 0)
+					{
+						hitNormal = { 0.0f,-1.0f,0.0f };
+					}
+					else
+					{
+						hitNormal = { 0.0f,1.0f,0.0f };
+					}
+				}
+				else if (enterTime == minZ)
+				{
+					if (direction.z > 0)
+					{
+						hitNormal = { 0.0f,0.0f,-1.0f };
+					}
+					else
+					{
+						hitNormal = { 0.0f,0.0f,1.0f };
+					}
+				}
 			}
 		}
 

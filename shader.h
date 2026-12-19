@@ -39,6 +39,7 @@ void Shader_SetMatrix2D(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, floa
 void Shader_SetLight(const LIGHT& light);
 void Shader_SetLight(bool onOff);
 void Shader_SetPointLights(const PointLights_ConstantBuffer& pointLight);
+void Shader_SetColor(DirectX::XMFLOAT4 color);
 void Shader_Begin();
 
 void ResetShader(void);

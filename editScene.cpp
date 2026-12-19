@@ -41,6 +41,8 @@ void EditSceneUpdate(void)
 {
 	Edit_PlayerUpdate();
 	CameraUpdate();
+
+	g_editWorld->Update();
 }
 
 void EditSceneDraw(void)

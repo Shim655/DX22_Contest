@@ -37,6 +37,11 @@ cbuffer PointLightBuffer : register(b1)
     int3 dummy;
 }
 
+cbuffer ColorBuffer : register(b2)
+{
+    float4 colorBuffer;
+}
+
 float4 main(in float4 position : SV_Position,
             in float4 normal : NORMAL0, //ノーマルゼロ
 			in float2 texcoord : TEXCOORD0,
@@ -46,7 +51,7 @@ float4 main(in float4 position : SV_Position,
     if(LightEnable == false)
     {
         //テクスチャー
-        return color * tex.Sample(samplerState, texcoord);
+        return colorBuffer * tex.Sample(samplerState, texcoord);
     }
     
     

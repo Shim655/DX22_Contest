@@ -24,7 +24,7 @@ public:
 	void Update(void);
 	void Draw(void) const;
 	void CreateObject(TAG tag, DirectX::XMFLOAT3 position, DirectX::XMFLOAT3 rotation, DirectX::XMFLOAT3 size);
-	GameObject* RayCasting(DirectX::XMFLOAT3 startPosition, DirectX::XMFLOAT3 direction);
+	GameObject* RayCasting(DirectX::XMFLOAT3 startPosition, DirectX::XMFLOAT3 direction, DirectX::XMFLOAT3& hitNormal);
 
 private:
 	static constexpr int MAX_OBJECTS = 1024;

@@ -18,6 +18,7 @@
 #include "assimp/scene.h"
 #include "assimp/postprocess.h"
 #include "assimp/matrix4x4.h"
+#include "shader.h"
 #pragma comment (lib, "assimp-vc143-mt.lib")
 using namespace DirectX;
 
@@ -40,11 +41,16 @@ struct ModelData
 	std::string fileName;
 };
 
+
+
+
 static ModelData* g_models[MAX_MODEL]{ nullptr };
+
 
 Model* ModelLoad(const char* FileName);
 void ModelRelease(Model* model);
 void ModelDraw(Model* model);
+
 
 Model* ModelLoad(const char* FileName)
 {
@@ -215,6 +221,8 @@ void ModelDraw(Model* model)
 }
 
 
+
+
 int LoadModel3D(const char* fileName)
 {
 	int id = 0;
@@ -244,7 +252,7 @@ int LoadModel3D(const char* fileName)
 			continue;
 		}
 
-		Model* newModel= ModelLoad(fileName);
+		Model* newModel = ModelLoad(fileName);
 		assert(newModel);
 
 		ModelData* newData = new ModelData;
@@ -274,7 +282,7 @@ void ReleaseAllModel3D(void)
 	}
 }
 
-void DrawModel3D(int modelId)
+void DrawModel3D(int modelId, DirectX::XMFLOAT4 color)
 {
 	if (modelId < 0 || modelId >= MAX_MODEL)
 	{
@@ -285,5 +293,6 @@ void DrawModel3D(int modelId)
 		return;
 	}
 
+	Shader_SetColor(color);
 	ModelDraw(g_models[modelId]->model);
 }

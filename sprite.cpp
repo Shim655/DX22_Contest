@@ -45,6 +45,7 @@ void DrawSprite(XMFLOAT2 position, XMFLOAT2 size, float rotation, int textureID,
 {
 	//テクスチャ設定
 	SetTexture(textureID);
+	Shader_SetColor(color);
 
 	//頂点設定
 	// 頂点バッファをロックする 

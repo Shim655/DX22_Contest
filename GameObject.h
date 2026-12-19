@@ -69,6 +69,10 @@ public:
 	{
 		return m_color;
 	}
+	TAG GetTag(void) const
+	{
+		return m_tag;
+	}
 	int GetModelId(void) const
 	{
 		return m_modelId;

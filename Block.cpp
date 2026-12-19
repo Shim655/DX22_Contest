@@ -21,5 +21,5 @@ void Block::Initialize(void)
 void Block::Draw(void) const
 {
 	Shader_SetMatrix3D(GetPosition(), GetRotation(), GetSize());
-	DrawModel3D(GetModelId());
+	DrawModel3D(GetModelId(),GetColor());
 }

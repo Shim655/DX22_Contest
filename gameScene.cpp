@@ -8,33 +8,39 @@
 * ゲームシーン
 * +-------------------------------------+
 */
+#include <memory>
 #include "main.h"
 #include "shader.h"
 #include "camera.h"
-#include "field.h"
+#include "GameWorld.h"
 #include "player.h"
 #include "pointLight.h"
+#include "debugScene.h"
+
+std::unique_ptr<GameWorld> g_gameWorld{ nullptr };
 
 void GameSceneInitialize(void)
 {
 	PointLightInitialize();
-	FieldInitialize();
+
+	g_gameWorld = std::make_unique<GameWorld>();
+	g_gameWorld->LoadMapDate(GetMapData().path);
+
 	PlayerInitialize();
 	CameraInitialize(SCENE::GAME);
 }
 
 void GameSceneFinalize(void)
 {
-	CameraFinalize();//要らないから消してもいい
-	FieldFinalize();
+	CameraFinalize();
 	PlayerFinalize();
 }
 
 void GameSceneUpdate(void)
 {
 	CameraUpdate();
-	FieldUpdate();
 	PlayerUpdate();
+	g_gameWorld->Update();
 }
 
 void GameSceneDraw(void)
@@ -42,6 +48,11 @@ void GameSceneDraw(void)
 	Shader_SetLight(true);
 	Shader_SetPointLights(GetPointLightConstantBuffer());
 
-	FieldDraw();
+	g_gameWorld->Draw();
 	PlayerDraw();
+}
+
+GameWorld* GetGameWorld(void)
+{
+	return g_gameWorld.get();
 }

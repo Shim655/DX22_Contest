@@ -12,6 +12,7 @@
 #include "UI_GoToGame.h"
 #include "main.h"
 #include "mouse.h"
+#include "debugScene.h"
 
 void UI_GoToGame::Initialize(void)
 {
@@ -25,7 +26,7 @@ void UI_GoToGame::Update(void)
 	{
 		if(GetMouseState(MOUSE::BUTTON_LEFT_UP))
 		{
-			SetScene(SCENE::GAME);
+			GoToGameScene();
 		}
 	}
 }

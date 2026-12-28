@@ -9,8 +9,11 @@
 * +-------------------------------------+
 */
 #pragma once
+class GameWorld;
 
 void GameSceneInitialize(void);
 void GameSceneFinalize(void);
 void GameSceneUpdate(void);
 void GameSceneDraw(void);
+
+GameWorld* GetGameWorld(void);

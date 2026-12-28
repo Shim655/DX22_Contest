@@ -9,7 +9,6 @@
 * +-------------------------------------+
 */
 #include <Windows.h>
-#include <string>
 #include <DirectXMath.h>
 #include "debugScene.h"
 #include "main.h"
@@ -29,6 +28,8 @@ static MapData* g_saveData[MAX_SAVE_DATA]{ nullptr };
 static MapData g_dataSelected{};
 static int g_index{ 0 };
 static XMFLOAT2 g_textPosition{ 0.0f,0.0f };
+static bool g_goToGameScene{ false };
+static bool g_goToEditScene{ false };
 
 void DebugSceneInitialize(void)
 {
@@ -64,6 +65,8 @@ void DebugSceneInitialize(void)
 
 	g_index = 0;
 	g_textPosition = { 50.0f,300.0f };
+	g_goToGameScene = false;
+	g_goToEditScene = false;
 }
 
 void DebugSceneFinalize(void)
@@ -118,6 +121,34 @@ void DebugSceneUpdate(void)
 			SetScene(SCENE::EDIT);
 		}
 	}
+	if (g_goToGameScene)
+	{
+		if (g_saveData[g_index])
+		{
+			g_dataSelected.fileName = g_saveData[g_index]->fileName;
+			g_dataSelected.path = g_saveData[g_index]->path;
+
+			SetScene(SCENE::GAME);
+		}
+		else
+		{
+			g_goToGameScene = false;
+		}
+	}
+	if (g_goToEditScene)
+	{
+		if (g_saveData[g_index])
+		{
+			g_dataSelected.fileName = g_saveData[g_index]->fileName;
+			g_dataSelected.path = g_saveData[g_index]->path;
+
+			SetScene(SCENE::EDIT);
+		}
+		else
+		{
+			g_goToEditScene = false;
+		}
+	}
 }
 
 void DebugSceneDraw(void)
@@ -162,4 +193,14 @@ void DebugSceneDraw(void)
 const MapData& GetMapData(void)
 {
 	return g_dataSelected;
+}
+
+void GoToGameScene(void)
+{
+	g_goToGameScene = true;
+}
+
+void GoToEditScene(void)
+{
+	g_goToEditScene = true;
 }

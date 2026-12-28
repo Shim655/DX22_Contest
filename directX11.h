@@ -40,3 +40,4 @@ struct VERTEX_3D
 };
 
 void ResetRenderer(void);
+void DirectXSetBlendAdd(bool enable);

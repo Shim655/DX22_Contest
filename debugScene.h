@@ -9,6 +9,7 @@
 * +-------------------------------------+
 */
 #pragma once
+#include <string>
 
 struct MapData
 {
@@ -22,3 +23,5 @@ void DebugSceneUpdate(void);
 void DebugSceneDraw(void);
 
 const MapData& GetMapData(void);
+void GoToGameScene(void);
+void GoToEditScene(void);

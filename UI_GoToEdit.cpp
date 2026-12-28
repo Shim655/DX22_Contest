@@ -12,6 +12,7 @@
 #include "UI_GoToEdit.h"
 #include "main.h"
 #include "mouse.h"
+#include "debugScene.h"
 
 void UI_GoToEdit::Initialize(void)
 {
@@ -25,7 +26,7 @@ void UI_GoToEdit::Update(void)
 	{
 		if (GetMouseState(MOUSE::BUTTON_LEFT_UP))
 		{
-			SetScene(SCENE::EDIT);
+			GoToEditScene();
 		}
 	}
 }

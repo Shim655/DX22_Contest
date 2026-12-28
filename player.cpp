@@ -9,6 +9,7 @@
 * +-------------------------------------+
 */
 #include "player.h"
+#include "directX11.h"
 #include "shader.h"
 #include "model.h"
 #include "keyboard.h"
@@ -16,6 +17,10 @@
 #include "Camera.h"
 #include "pointLight.h"
 #include "color.h"
+#include "gameScene.h"
+#include "GameWorld.h"
+#include "GameObject.h"
+#include "sprite.h"
 using namespace DirectX;
 
 static constexpr float MOVE_SPPED = 0.125f;
@@ -32,6 +37,7 @@ struct Torch
 
 static Player g_player;
 static Torch g_torch;
+static GameObject g_pointer;
 
 static void HitCheck(void);
 static float NoMinus(float value);
@@ -44,7 +50,8 @@ void PlayerInitialize(void)
 	g_player.size = { 2.5f,2.0f,2.5f };
 	g_player.velocity = { 0.0f,0.0f,0.0f };
 
-	g_torch.modelId = LoadModel3D("Asset\\ball.fbx");
+	//g_torch.modelId = LoadModel3D("Asset\\ball.fbx");
+	g_torch.modelId = LoadModel3D("Asset\\Torch_000.fbx");
 
 	PointLight pointLight;
 	pointLight.position = g_player.position;
@@ -52,6 +59,10 @@ void PlayerInitialize(void)
 	pointLight.range = 5.0f;
 	pointLight.color = GetColorCode(COLOR::WHITE);
 	g_torch.pointLightId = CreatePointLight(pointLight);
+
+	g_pointer.SetPosition({ SCREEN_WIDTH * 0.5f,SCREEN_HEIGHT * 0.5f,0.0f });
+	g_pointer.SetSize({ 20.0f,20.0f,0.0f });
+	g_pointer.SetTexture(L"Asset\\Ball.png");
 }
 
 void PlayerFinalize(void)
@@ -98,7 +109,7 @@ void PlayerUpdate(void)
 	g_player.position.z += g_player.velocity.z * SPEED * DELTA_TIME;
 	g_player.velocity = { 0.0f,0.0f,0.0f };
 
-	HitCheck();
+	GetGameWorld()->PlayerHitCheck(g_player.position, g_player.size);
 
 	if (g_player.position.y < -3.0f)
 	{
@@ -122,8 +133,19 @@ void PlayerUpdate(void)
 
 void PlayerDraw(void)
 {
-	Shader_SetMatrix3D(g_torch.position, { 0.0f,0.0f,0.0f }, { 1.0f,1.0f,1.0f });
+	XMFLOAT3 cameraRotation = GetCamera()->GetRotation();
+	cameraRotation.x += -90.0f;
+	cameraRotation.y += -10.0f;
+	cameraRotation.z = 0.0f;
+	//Shader_SetMatrix3D(g_torch.position, { -90.0f,-10.0f,cameraRotation.x }, { 0.2f,0.2f,0.3f });
+	Shader_SetMatrix3D(g_torch.position, cameraRotation, {0.2f,0.2f,0.3f});
 	DrawModel3D(g_torch.modelId);
+
+	Shader_SetLight(false);
+	const XMFLOAT3 pointerPosition = g_pointer.GetPosition();
+	const XMFLOAT3 pointerSize = g_pointer.GetSize();
+	DrawSprite({ pointerPosition.x,pointerPosition.y }, { pointerSize.x,pointerSize.y }, 0.0f, g_pointer.GetTextureId(), g_pointer.GetColor());
+	Shader_SetLight(true);
 }
 
 const Player& GetPlayer(void)

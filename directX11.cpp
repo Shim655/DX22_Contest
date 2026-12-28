@@ -23,6 +23,7 @@ static ID3D11DepthStencilView* g_DepthStencilView = NULL;
 
 static ID3D11RasterizerState* g_RasterizerState = NULL;
 static ID3D11BlendState* g_BlendState = NULL;
+static ID3D11BlendState* g_BlendStateAdd = NULL;
 static ID3D11DepthStencilState* g_DepthStencilStateDepthDisable = NULL;
 static ID3D11DepthStencilState* g_DepthStencilStateDepthEnable = NULL;
 
@@ -135,6 +136,11 @@ void DirectXInitialize(HWND hWnd)
 	float blend_factor[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 	g_Device->CreateBlendState(&bd, &g_BlendState);
 
+	//加算合成
+	bd.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
+	bd.RenderTarget[0].DestBlend = D3D11_BLEND_ONE;
+	g_Device->CreateBlendState(&bd, &g_BlendStateAdd);
+
 	g_DeviceContext->OMSetBlendState(g_BlendState, blend_factor, 0xffffffff);
 
 
@@ -158,6 +164,7 @@ void DirectXFinalize(void)
 	SAFE_RELEASE(g_DepthStencilStateDepthDisable);
 	SAFE_RELEASE(g_DepthStencilStateDepthEnable);
 	SAFE_RELEASE(g_BlendState);
+	SAFE_RELEASE(g_BlendStateAdd);
 	SAFE_RELEASE(g_RasterizerState);
 
 	SAFE_RELEASE(g_DepthStencilView);
@@ -216,4 +223,17 @@ void ResetRenderer(void)
 
 	// ラスタライザーステート
 	//g_DeviceContext->RSSetState(g_RasterizerState);
+}
+
+void DirectXSetBlendAdd(bool enable)
+{
+	constexpr float blend_factor[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+	if (enable)
+	{
+		g_DeviceContext->OMSetBlendState(g_BlendStateAdd, blend_factor, 0xffffffff);
+	}
+	else
+	{
+		g_DeviceContext->OMSetBlendState(g_BlendState, blend_factor, 0xffffffff);
+	}
 }

@@ -30,6 +30,10 @@ public:
 	{
 		return m_target;
 	}
+	DirectX::XMFLOAT3 GetRotation(void) const
+	{
+		return m_rotation;
+	}
 	const DirectX::XMMATRIX& GetView(void) const;
 	const DirectX::XMMATRIX& GetProjection(void) const;
 	DirectX::XMFLOAT3 GetForwardNormalized(void) const;

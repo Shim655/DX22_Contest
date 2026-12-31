@@ -13,6 +13,7 @@
 #include "shader.h"
 #include "model.h"
 #include "keyboard.h"
+#include "mouse.h"
 #include "field.h"
 #include "Camera.h"
 #include "pointLight.h"
@@ -22,12 +23,13 @@
 #include "GameObject.h"
 #include "sprite.h"
 #include "ParticleGenerator.h"
+#include "Torch.h"
 using namespace DirectX;
 
 static constexpr float MOVE_SPPED = 0.125f;
 static constexpr XMFLOAT3 START_POSITION = { 0.0f,2.0f,0.0f };
 
-struct Torch
+struct PlayerTorch
 {
 	XMFLOAT3 position{ 0.0f,0.0f,0.0f };
 	float intensity{ 1.0f };
@@ -37,7 +39,7 @@ struct Torch
 };
 
 static Player g_player;
-static Torch g_torch;
+static PlayerTorch g_torch;
 static GameObject g_pointer;
 static ParticleGenerator g_particleGenerator;
 
@@ -57,9 +59,10 @@ void PlayerInitialize(void)
 
 	PointLight pointLight;
 	pointLight.position = g_player.position;
-	pointLight.intensity = 1.0f;
+	pointLight.intensity = 1.5f;
 	pointLight.range = 5.0f;
-	pointLight.color = GetColorCode(COLOR::WHITE);
+	pointLight.color = GetColorCode(COLOR::LIGHT_YELLOW);
+	//pointLight.color = { 1.0f,0.8235,0.5490f,1.0f };
 	g_torch.pointLightId = CreatePointLight(pointLight);
 
 	g_pointer.SetPosition({ SCREEN_WIDTH * 0.5f,SCREEN_HEIGHT * 0.5f,0.0f });
@@ -139,6 +142,26 @@ void PlayerUpdate(void)
 	g_particleGenerator.SetPosition(g_torch.position);
 	g_particleGenerator.Update();
 
+	//RayCastingでオブジェクトを選択
+	XMFLOAT3 hitNormal = { 0.0f,0.0f,0.0f };
+	GameObject* objectFound = GetGameWorld()->RayCasting(camera->GetPosition(), camera->GetForwardNormalized(), hitNormal);
+	if (objectFound)
+	{
+		Torch* torch = dynamic_cast<Torch*>(objectFound);
+		if (torch)
+		{
+			g_pointer.SetColor(GetColorCode(COLOR::RED));
+
+			if (GetMouseState(MOUSE::BUTTON_LEFT_UP))
+			{
+				torch->SetOnOff(true);
+			}
+		}
+		else
+		{
+			g_pointer.SetColor(GetColorCode(COLOR::WHITE));
+		}
+	}
 }
 
 void PlayerDraw(void)

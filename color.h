@@ -24,6 +24,7 @@ enum class COLOR
 	GREEN,
 	DARKBLUE,
 	PURPLE,
+	LIGHT_YELLOW,
 };
 
 DirectX::XMFLOAT4 GetColorCode(COLOR color, float alfa = 1.0f);

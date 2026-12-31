@@ -34,6 +34,8 @@ XMFLOAT4 GetColorCode(COLOR color,float alfa)
 		return XMFLOAT4(0.0f / 255, 0.0f / 255, 139.0f / 255, alfa);
 	case COLOR::PURPLE:
 		return XMFLOAT4(128.0f / 255, 0.0f / 255, 128.0f / 255, alfa);
+	case COLOR::LIGHT_YELLOW:
+		return XMFLOAT4(255.0f / 255, 210.0f / 255, 140.0f / 255, alfa);
 	default:
 		return XMFLOAT4(255.0f / 255, 255.0f / 255, 255.0f / 255, alfa);
 		break;

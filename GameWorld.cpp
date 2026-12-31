@@ -59,9 +59,15 @@ void GameWorld::Draw(void) const
 			continue;
 		}
 
-		Shader_SetMatrix3D(object->GetPosition(), object->GetRotation(), object->GetSize());
-		DrawModel3D(object->GetModelId(), object->GetColor());
-		//object->Draw();
+		if (object->GetTag() == TAG::TORCH)
+		{
+			object->Draw();
+		}
+		else
+		{
+			Shader_SetMatrix3D(object->GetPosition(), object->GetRotation(), object->GetSize());
+			DrawModel3D(object->GetModelId(), object->GetColor());
+		}
 	}
 }
 

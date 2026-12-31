@@ -237,3 +237,15 @@ void DirectXSetBlendAdd(bool enable)
 		g_DeviceContext->OMSetBlendState(g_BlendState, blend_factor, 0xffffffff);
 	}
 }
+
+void DirectXSetDepthEnable(bool enable)
+{
+	if (enable)
+	{
+		g_DeviceContext->OMSetDepthStencilState(g_DepthStencilStateDepthEnable, NULL);
+	}
+	else
+	{
+		g_DeviceContext->OMSetDepthStencilState(g_DepthStencilStateDepthDisable, NULL);
+	}
+}

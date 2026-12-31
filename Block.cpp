@@ -13,13 +13,13 @@
 #include "model.h"
 #include "shader.h"
 
-void Block::Initialize(void)
-{
-	SetModel3D("Asset\\Wall_000.fbx");
-}
-
-void Block::Draw(void) const
-{
-	Shader_SetMatrix3D(GetPosition(), GetRotation(), GetSize());
-	DrawModel3D(GetModelId(),GetColor());
-}
+//void Block::Initialize(void)
+//{
+//	SetModel3D("Asset\\Stone_001.fbx");
+//}
+//
+//void Block::Draw(void) const
+//{
+//	Shader_SetMatrix3D(GetPosition(), GetRotation(), GetSize());
+//	DrawModel3D(GetModelId(),GetColor());
+//}

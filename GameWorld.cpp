@@ -13,9 +13,12 @@
 #include <fstream>
 #include <sstream>
 #include <algorithm>
+#include "shader.h"
+#include "model.h"
 #include "GameWorld.h"
 #include "GameObject.h"
 #include "Block.h"
+#include "Torch.h"
 using namespace DirectX;
 
 GameWorld::GameWorld() = default;
@@ -56,7 +59,9 @@ void GameWorld::Draw(void) const
 			continue;
 		}
 
-		object->Draw();
+		Shader_SetMatrix3D(object->GetPosition(), object->GetRotation(), object->GetSize());
+		DrawModel3D(object->GetModelId(), object->GetColor());
+		//object->Draw();
 	}
 }
 
@@ -76,8 +81,13 @@ void GameWorld::CreateObject(TAG tag, DirectX::XMFLOAT3 position, DirectX::XMFLO
 		case TAG::WALL:
 		case TAG::GROUND:
 			object = std::make_unique<Block>(tag, position, rotation, size);
+			object->SetModel3D("Asset\\Stone_001.fbx");
 			break;
 		case TAG::LIGHT:
+			break;
+		case TAG::TORCH:
+			object = std::make_unique<Torch>(tag, position, rotation, size);
+			object->SetModel3D("Asset\\Torch_002.fbx");
 			break;
 		default:
 			break;

@@ -17,6 +17,8 @@ enum class TAG
 	WALL,
 	GROUND,
 	LIGHT,
+	TORCH,
+	COUNT
 };
 
 class GameObject

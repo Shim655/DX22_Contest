@@ -20,8 +20,4 @@ public:
 	{
 
 	}
-
-	void Initialize(void) override;
-	void Draw(void) const override;
-
 };
